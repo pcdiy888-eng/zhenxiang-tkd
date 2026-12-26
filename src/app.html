@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<title>震翔跆拳道舘對打計分</title>
+<meta name="description" content="震翔跆拳道舘對打計分：計時、計分、裁判按分與大螢幕。">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="對打計分"><meta name="theme-color" content="#0a48c8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--b:#0a48c8;--bd:#07338f;--r:#d01f2e;--rd:#97121f;--ink:#12151c;--mut:#565c69;--line:#d5d8df;--bg:#fff;--soft:#eef0f4;--y:#ffd21f;
+--num:"Barlow Condensed","Arial Narrow",sans-serif;--tc:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--tc);overflow-x:clip;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+button.go{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.B{background:var(--b);color:#fff;border-color:var(--b)}
+button.R{background:var(--r);color:#fff;border-color:var(--r)}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+h1,h2,p{margin:0}
+.mut{color:var(--mut);font-size:14px}
+.num{font-family:var(--num);font-weight:800;font-variant-numeric:tabular-nums;line-height:.85}
+main{min-height:100%}
+
+#home{display:flex;flex-direction:column}
+.poster{position:relative;display:grid;grid-template-columns:1fr 1fr;color:#fff;height:min(46vh,420px);min-height:250px;overflow:hidden}
+.poster div{display:grid;place-items:center;font-weight:900;font-size:min(42vw,34vh,300px);line-height:1;overflow:hidden;padding-bottom:.28em}
+.poster .l{background:var(--b)}.poster .rr{background:var(--r)}
+.poster h1{position:absolute;inset:auto 0 0;background:#fff;color:var(--ink);width:max-content;max-width:92%;margin:auto;padding:14px 26px 4px;font-size:clamp(26px,6.5vw,44px);line-height:1.1;font-weight:900;text-align:center}
+.wrap{width:100%;max-width:860px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:18px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.roles button{text-align:left;padding:14px 16px;font-size:20px;line-height:1.3}
+.roles button small{display:block;font-weight:400;font-size:14px;opacity:.85}
+.seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.bar{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line)}
+.bar .sp{flex:1;font-size:14px;line-height:1.3}
+.bar button{padding:4px 12px;flex:none}
+.note{background:var(--y);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.note span{flex:1 1 220px}
+
+.board{display:grid;grid-template-columns:1fr 1fr;color:#fff;text-align:center}
+.board>div{padding:10px 8px 12px;display:grid;gap:4px;justify-items:center;align-content:center}
+.sb{background:var(--b)}.sr{background:var(--r)}
+.nm{font-weight:900;font-size:18px;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc{font-size:clamp(84px,22vw,150px)}
+.sub{font-size:14px;font-weight:700}
+.time{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:8px 12px;max-width:760px;margin:auto;width:100%}
+.time .num{font-size:64px;text-align:center}
+.time>:last-child{text-align:right}
+.ctl{max-width:760px;margin:auto;padding:0 12px 28px;display:grid;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.main{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.main button{min-height:54px;font-size:20px}
+.col{display:grid;gap:6px;align-content:start}
+.col button{min-height:50px;font-size:17px;display:flex;justify-content:space-between;align-items:center;padding:4px 14px}
+.col button b{font:800 25px var(--num)}
+.col .w{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.adj{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.adj button{justify-content:center;background:var(--soft);color:var(--ink);border-color:var(--line);min-height:44px;font-size:15px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+.row button{padding:6px 4px;font-size:15px}
+.verdict{border:3px solid var(--ink);border-radius:10px;padding:12px;display:grid;gap:10px;text-align:center}
+.verdict h2{font-size:21px;line-height:1.3}
+.verdict .two button{min-height:54px;font-size:18px}
+.verdict .dim{opacity:.55}
+ol.log{list-style:none;margin:0;padding:0;font-size:14px}
+ol.log li{display:flex;gap:10px;padding:5px 2px;border-top:1px solid var(--line)}
+ol.log i{font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums}
+.tb{color:var(--b);font-weight:700}.tr{color:var(--r);font-weight:700}
+
+#screen{height:100%;position:relative;display:grid;grid-template-rows:1fr auto;background:#fff;overflow:hidden}
+#screen .board{height:100%;min-height:0}#screen .board>div{padding-top:52px}
+#screen .nm{font-size:clamp(20px,4.6vw,76px)}
+#screen .sc{font-size:min(34vw,46vh)}
+#screen .sub{font-size:clamp(14px,2vw,32px)}
+#screen .time{max-width:none;padding:1.2vh 2.5vw;align-items:center}
+#screen .time .num{font-size:min(20vw,25vh)}
+#screen .time>*{font-size:clamp(14px,2.1vw,34px);font-weight:700;line-height:1.35}
+.tools{position:absolute;top:6px;left:6px;right:6px;display:flex;gap:6px;opacity:.3;transition:opacity .2s}
+.tools:hover,.tools:focus-within,.tools.on{opacity:1}
+.tools button{min-height:44px;padding:4px 12px;font-size:14px}
+.over{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:#fff;padding:24px;font-size:clamp(20px,3.4vw,44px);font-weight:900}
+.over button{justify-self:center;font-size:16px}
+.swap .sb{order:2}
+.board.winb .sr,.board.winr .sb{opacity:.35}
+
+#judge{height:100%;display:grid;grid-template-rows:auto auto 1fr;-webkit-user-select:none;user-select:none}
+#jmsg{text-align:center;padding:8px 12px;font-weight:700;min-height:62px;display:grid;align-content:center;line-height:1.35}
+#jmsg.ok{background:#0d6b3a;color:#fff}#jmsg.wait{background:var(--y)}#jmsg.no{background:var(--ink);color:#fff}
+.pads{display:grid;grid-template-columns:1fr 1fr;min-height:0}
+.pads>div{display:grid;grid-template-rows:repeat(5,1fr);gap:7px;padding:8px}
+.pads button{border:0;background:#fff;font-size:clamp(17px,4.6vw,30px);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;min-height:48px;touch-action:none}
+.pads .sb button{color:var(--bd)}.pads .sr button{color:var(--rd)}
+.pads button b{font:800 1.5em/1 var(--num)}
+.pads button.hit{background:var(--y)}
+.pads.off button{opacity:.6}
+
+.rec{border-top:2px solid var(--ink);padding:12px 0;display:grid;gap:4px}
+.rec .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:18px;font-weight:700}
+.rec .rd{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
+.rec button{justify-self:start;font-size:14px}
+.qr{display:grid;gap:6px;justify-items:center;text-align:center}.qr svg{width:100%;max-width:210px;height:auto;display:block}
+dialog{border:0;border-radius:12px;padding:0;width:min(560px,94vw);max-height:90%;color:var(--ink);background:#fff}
+dialog::backdrop{background:#0009}
+dialog form{padding:18px;display:grid;gap:14px}
+dialog h2{font-size:22px}
+label{display:grid;gap:4px;font-size:14px;font-weight:700}
+label.ck{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:400;min-height:44px}
+label.ck input{width:22px;height:22px;accent-color:var(--ink)}
+input:not([type=checkbox]),select{width:100%;min-height:44px;font-size:16px;border:1px solid #8b919e;border-radius:8px;padding:6px 10px;background:#fff}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.g5 label{font-size:13px;align-content:end}.g5 input{padding:6px 4px;text-align:center}
+.end{display:flex;justify-content:flex-end;gap:8px;position:sticky;bottom:0;background:#fff;padding:10px 0 2px}
+@media(orientation:landscape) and (max-height:480px){.pads button{flex-direction:row;gap:10px;min-height:0}#jmsg{min-height:40px;padding:4px}.pads>div{gap:4px;padding:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}button:active{transform:none}}
+</style></head><body>
+
+<main id="home">
+  <div class="poster"><div class="l">震</div><div class="rr">翔</div><h1>震翔跆拳道舘 <span style="white-space:nowrap">對打計分</span></h1></div>
+  <div class="wrap">
+    <div id="courts" hidden></div>
+    <div class="roles">
+      <button class="go" data-go="console">主控台<small>計時、計分、警告。只有一支手機也能用</small></button>
+      <button data-go="screen">大螢幕<small>用主控台的房間代碼連線</small></button>
+      <button data-go="judge">裁判按分<small>用主控台的房間代碼連線，最多三位</small></button>
+      <button data-go="records">比賽紀錄<small>過去的比分與各動作次數</small></button>
+    </div>
+    <p class="mut" id="net">正在檢查多裝置連線</p>
+    
+  </div>
+</main>
+
+<main id="console" hidden>
+  <div class="bar"><button data-go="home">返回</button><span class="sp" id="cinfo"></span><button id="csnd"></button><button id="cqr">連線</button><button id="cset">選手設定</button></div>
+  <div class="note" id="cnote" hidden></div>
+  <div class="board" id="cboard"></div>
+  <div class="time" id="ctime"></div>
+  <div class="ctl">
+    <div class="verdict" id="verdict" hidden></div>
+    <div class="main"><button class="go" id="run"></button><button id="undo">復原</button></div>
+    <div class="two" id="pads"></div>
+    <div class="row">
+      <button id="m1">時間 −1 秒</button><button id="p1">時間 +1 秒</button><button id="inj">傷停 1 分鐘</button>
+      <button id="fin">結束本回合</button><button id="rst">重設本回合</button><button id="awd">直接判勝</button><button id="new">新比賽</button>
+    </div>
+    <ol class="log" id="log"></ol>
+  </div>
+</main>
+
+<main id="screen" hidden>
+  <div class="board" id="sboard"></div>
+  <div class="time" id="stime"></div>
+  <div class="over" id="swait"><span></span><button data-go="home">返回</button></div>
+  <div class="tools" id="tools"><button data-go="home">返回</button><button id="sswap">左右對調</button><button id="ssnd"></button><button id="sfull">全螢幕</button></div>
+</main>
+
+<main id="judge" hidden>
+  <div class="bar"><button data-go="home">返回</button><span class="sp" id="jinfo"></span><span class="seg" id="seats"></span></div>
+  <div id="jmsg"></div>
+  <div class="pads" id="jpads"></div>
+</main>
+
+<main id="records" hidden>
+  <div class="bar"><button data-go="home">返回</button><span class="sp"><b>比賽紀錄</b></span><button id="rcsv">匯出 Excel 可開的檔案</button></div>
+  <div class="wrap"><p class="mut" id="rmsg"></p><div id="rlist"></div></div>
+</main>
+
+<dialog id="dqr"><form id="fqr"><h2>連線其他裝置</h2><p>用手機相機掃描，或在首頁輸入房間代碼 <b class="num" id="qcode" style="font-size:34px"></b></p>
+<div class="two"><div class="qr"><b>裁判按分</b><div id="q1"></div></div><div class="qr"><b>大螢幕</b><div id="q2"></div></div></div>
+<p class="mut" id="qmsg"></p><div class="end"><button type="button" id="qnew">換新代碼</button><button type="button" class="go" id="qx">完成</button></div></form></dialog>
+<dialog id="dcode"><form id="fcode"><h2>輸入房間代碼</h2><p class="mut">代碼在主控台的「連線」裡。</p><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="房間代碼" style="font:800 40px var(--num);text-align:center;text-transform:uppercase"><div class="end"><button type="button" id="codex">取消</button><button class="go">連線</button></div></form></dialog>
+<dialog id="dset"><form id="fset" novalidate></form></dialog>
+<dialog id="dask"><form id="fask"><h2 id="askt"></h2><div class="end" id="askb"></div></form></dialog>
+
+<script>/*INLINE*/</script>
+<script>
+{
+const NET = window.TKDNet, R = Rules, $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem('tkd1.' + k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem('tkd1.' + k, JSON.stringify(v)); } catch {} };
+const SN = { b: '藍方', r: '紅方' };
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const dev = Object.assign({ id: newId(), court: 1, seat: 0, swap: false, csnd: true, ssnd: false }, load('dev', {}));
+dev.court = 1; if (!dev.room) dev.room = NET.newCode();
+const fromLink = NET.cleanCode(new URLSearchParams(location.search).get('r'));
+if (fromLink.length === 5) dev.join = fromLink;
+save('dev', dev);
+
+let st = '', role = 'home', S = null, room = null, db = null, up = false, settled = false, netState = 'wait';
+let claim = 0, joined = 0, seen = new Map(), acks = {}, panel = R.createPanel();
+let tapN = 0, taps = [], last = null, far = null, anchor = null;
+const html = (el, h) => { if (el._h !== h) { el.innerHTML = h; el._h = h; } };
+const fmt = ms => ms > 0 && ms < 10000 ? (Math.ceil(ms / 100) / 10).toFixed(1) : (s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'))(Math.ceil(ms / 1000));
+
+/* ---------- 聲音 ---------- */
+let ac = null;
+function unlock() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+  } catch {}
+}
+addEventListener('pointerdown', unlock, true);
+function beep(f, len, at = 0, vol = .5) {
+  if (!ac || ac.state !== 'running') return;
+  const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+  o.type = 'square'; o.frequency.value = f;
+  g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol, t + len - .03); g.gain.linearRampToValueAtTime(0, t + len);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len);
+}
+let cue = {};
+function cues(m, ms, on) {
+  const sec = Math.ceil(ms / 1000), p = cue;
+  cue = { phase: m.phase, sec, run: m.run };
+  if (!on) return;
+  if (p.phase === 'live' && m.phase === 'over' && m.cfg.sEnd) beep(440, 1.2);
+  if (p.phase === 'rest' && m.phase === 'ready' && m.cfg.sRest) beep(880, .7);
+  if (p.phase === 'injury' && m.phase === 'live' && m.cfg.sRest) beep(880, .7);
+  if (p.phase !== m.phase || p.sec === sec || !m.run) return;
+  if (m.phase === 'live' && sec === 10 && m.cfg.sTen) { beep(990, .12); beep(990, .12, .2); }
+  if ((m.phase === 'rest' || m.phase === 'injury') && sec <= 5 && sec > 0 && m.cfg.sRest) beep(700, .12);
+}
+
+/* ---------- 主控台資料 ---------- */
+const others = r => room ? room.peers().filter(p => !p.sameTab && p.presence.r === r && p.presence.court === dev.court) : [];
+const num = x => Number.isFinite(x) ? x : 0;
+function seatMap() {
+  const m = {};
+  for (const p of room ? room.peers() : []) {
+    const q = p.presence;
+    if (q.r !== 'judge' || q.court !== dev.court || ![1, 2, 3].includes(q.seat)) continue;
+    if (!m[q.seat] || num(q.t) > num(m[q.seat].presence.t)) m[q.seat] = p;
+  }
+  return m;
+}
+const seatCount = () => Object.keys(seatMap()).length;
+const rival = () => others('console').filter(p => p.presence.dev !== dev.id).sort((a, b) => num(b.presence.t) - num(a.presence.t))[0];
+const inCharge = () => claim > 0 && !(rival() && num(rival().presence.t) > claim);
+
+function model(now) {
+  return {
+    id: S.id, names: S.names, cfg: S.cfg, phase: S.phase, round: S.round, b: S.b, r: S.r, res: S.res,
+    win: S.win, how: S.how, back: S.back, run: S.clk.run, rem: R.rem(S, now), log: S.log.slice(-3)
+  };
+}
+function publish() {
+  if (!room || !settled) return;
+  let p;
+  if (role === 'console' && S) p = { r: 'console', court: dev.court, dev: dev.id, t: claim, s: claim ? model(Date.now()) : null, q: acks, seat: null, taps: null };
+  else if (role === 'judge') p = { r: 'judge', court: dev.court, seat: dev.seat, t: joined, taps, s: null, q: null, dev: null };
+  else p = { r: role, court: dev.court, s: null, q: null, seat: null, taps: null, dev: null, t: null };
+  room.presence(p).catch(() => {});
+}
+function commit() { save('m' + dev.court, S); draw(); publish(); }
+function act(fn) {
+  const was = S.phase, ok = fn(Date.now());
+  if (ok === false) return;
+  if (S.phase === 'done' && was !== 'done') record();
+  if (was === 'done' && S.phase !== 'done') unrecord(S.id);
+  commit();
+}
+function fresh(names) { S = R.create(load('cfg', {}), names, newId()); panel.clear(); cue = {}; }
+function restore() {
+  S = load('m' + dev.court, null);
+  if (!S || !S.clk || !S.hist || !S.cfg) fresh();
+  else S.cfg = Object.assign({}, R.DEF, S.cfg);
+}
+function adopt(m) {
+  const now = Date.now();
+  S = R.create(m.cfg, m.names, m.id);
+  Object.assign(S, JSON.parse(JSON.stringify({ phase: m.phase, round: m.round, b: m.b, r: m.r, res: m.res, win: m.win, how: m.how, back: m.back, log: m.log })));
+  S.clk = { rem: m.rem, run: m.run, at: now };
+  claim = now; commit();
+}
+
+/* 裁判按分：讀取每位裁判的按鍵清單，處理還沒看過的 */
+function readTaps() {
+  const now = Date.now(), seats = seatMap(), n = Object.keys(seats).length;
+  let changed = false;
+  for (const p of others('judge')) {
+    const list = Array.isArray(p.presence.taps) ? p.presence.taps : [];
+    const max = list.reduce((a, x) => Math.max(a, num(x?.[0])), 0);
+    if (!seen.has(p.peer)) { seen.set(p.peer, max); continue; }
+    const from = seen.get(p.peer);
+    seen.set(p.peer, Math.max(from, max));
+    if (!inCharge() || seats[p.presence.seat]?.peer !== p.peer) continue;
+    for (const x of list) {
+      const [id, s, i] = Array.isArray(x) ? x : [];
+      if (!(id > from) || (s !== 'b' && s !== 'r') || !R.TECH[i]) continue;
+      changed = true;
+      const ack = (peer, k, r) => { acks[peer] = [...(acks[peer] || []).filter(y => y[0] !== k), [k, r]].slice(-6); };
+      if (!R.accepts(S, now)) { ack(p.peer, id, 'no'); continue; }
+      const v = panel.vote(p.peer, id, s, i, now, R.needed(S.cfg.agree, n), S.cfg.win * 1000);
+      if (v.r === 'ok') R.hit(S, s, i, now, '裁判');
+      for (const y of v.v) ack(y.seat, y.id, v.r === 'wait' ? 'wait' : 'ok');
+    }
+  }
+  for (const k of Object.keys(acks)) if (!room.peers().some(p => p.peer === k)) { delete acks[k]; changed = true; }
+  if (changed) commit();
+}
+
+/* ---------- 紀錄 ---------- */
+let chain = Promise.resolve();
+const local = () => load('rec', []);
+function record() {
+  const x = { at: Date.now(), b: S.names.b, r: S.names.r, c: S.names.c, win: S.win, how: S.how, res: S.res };
+  const id = S.id, body = JSON.parse(JSON.stringify(x));
+  const keep = () => save('rec', [{ id, ...body }, ...local().filter(y => y.id !== id)].slice(0, 100));
+  if (!db) return keep();
+  chain = chain.then(() => db.doc('matches/' + id).set(body)).catch(keep);
+}
+function unrecord(id) {
+  save('rec', local().filter(y => y.id !== id));
+  if (db) chain = chain.then(() => db.doc('matches/' + id).delete()).catch(() => { $('rmsg').textContent = '刪除失敗，請再試一次。'; });
+  drawRecords();
+}
+let cloud = null, recErr = false, unsub = null;
+function openRecords() {
+  if (db && !unsub) unsub = db.collection('matches').orderBy('at', 'desc').limit(100).onSnapshot(
+    q => { cloud = q.docs.map(d => ({ id: d.id, ...d.data() })); recErr = false; drawRecords(); },
+    () => { recErr = true; unsub = null; drawRecords(); });
+  drawRecords();
+}
+function drawRecords() {
+  if (role !== 'records') return;
+  const L = local(), all = [...(cloud || []), ...L.filter(x => !(cloud || []).some(y => y.id === x.id))].sort((a, b) => num(b.at) - num(a.at));
+  $('rmsg').textContent = recErr ? '目前讀不到共用紀錄，只顯示這台裝置上的。' :
+    db && !cloud ? '正在讀取紀錄' : !all.length ? '還沒有紀錄。比賽分出勝負後會自動存在這裡。' :
+    db ? '最近 100 場' : '紀錄只存在這台裝置的瀏覽器，清除瀏覽資料就會消失，重要的請匯出保存。';
+  html($('rlist'), all.map(m => {
+    const d = new Date(num(m.at)), res = Array.isArray(m.res) ? m.res : [];
+    const sum = k => R.TECH.map((t, i) => [t.n, res.reduce((a, x) => a + num(x?.[k]?.[i]), 0)]).filter(x => x[1]).map(x => x[0] + ' ' + x[1]).join('、') || '無得分動作';
+    const nm = s => esc(m[s] || SN[s]);
+    return `<div class="rec"><div class="top"><span class="tb">${nm('b')}</span>對<span class="tr">${nm('r')}</span><span>${m.win === 'b' || m.win === 'r' ? nm(m.win) + ' 勝' : ''}</span></div>
+      <div class="mut">${esc(d.toLocaleString('zh-TW', { dateStyle: 'medium', timeStyle: 'short' }))}${m.c ? '，' + esc(m.c) : ''}，${esc(m.how)}</div>
+      <div class="rd">${res.map((x, i) => `<span>第 ${i + 1} 回合 <b class="tb">${num(x.b)}</b>：<b class="tr">${num(x.r)}</b></span>`).join('')}</div>
+      <div class="mut"><span class="tb">藍</span> ${esc(sum('tb'))}　<span class="tr">紅</span> ${esc(sum('tr'))}</div>
+      <button data-del="${esc(m.id)}">刪除</button></div>`;
+  }).join(''));
+}
+$('rlist').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  ask('刪除這場紀錄？刪除後無法找回。', [['刪除', 'R', () => unrecord(b.dataset.del)]]);
+});
+
+/* ---------- 畫面 ---------- */
+const val = (m, s) => R.score(m, s);
+const phaseText = m => ({ ready: '準備開始', live: m.run ? '比賽中' : '暫停', over: '回合結束', rest: '回合休息', injury: '傷停', done: '比賽結束' })[m.phase] || '';
+function board(el, m) {
+  const half = s => `<div class="s${s}"><div class="nm">${esc(m.names[s] || SN[s])}</div><div class="num sc">${val(m, s)}</div>
+    <div class="sub">勝 ${R.wins(m, s)} 回合　警告 ${m[s].w}${m.cfg.maxW ? '/' + m.cfg.maxW : ''}</div></div>`;
+  html(el, half('b') + half('r'));
+  el.className = 'board' + (m.phase === 'done' ? ' win' + m.win : '');
+}
+function timeRow(el, m, ms) {
+  const past = m.res.map((x, i) => `${i + 1}：${x.b}–${x.r}`).join('　');
+  html(el, `<div>第 ${m.round} 回合<br>共 ${m.cfg.rounds} 回合</div><div class="num"></div><div>${phaseText(m)}<br>${past || esc(m.names.c)}</div>`);
+  const n = el.children[1], t = m.phase === 'done' ? (m.win === 'b' ? '藍勝' : '紅勝') : fmt(ms);
+  if (n.textContent !== t) n.textContent = t;
+}
+function drawConsole() {
+  const now = Date.now(), m = model(now), p = S.phase, n = seatCount(), need = R.needed(S.cfg.agree, n);
+  board($('cboard'), m); timeRow($('ctime'), m, m.rem);
+  $('cinfo').textContent = '房間 ' + dev.room + (!up ? (st === 'busy' ? '，代碼使用中' : '，未連線') : n ? `，裁判 ${n} 位${need > 1 ? '，需 ' + need + ' 位同時按' : ''}` : '，沒有裁判');
+  $('csnd').textContent = dev.csnd ? '聲音開' : '聲音關';
+  $('run').textContent = p === 'live' && S.clk.run ? '暫停' : p === 'ready' ? `開始第 ${S.round} 回合` : p === 'rest' ? '跳過休息' : p === 'injury' ? '結束傷停' : p === 'live' ? '繼續' : p === 'over' ? '等待確認勝方' : '比賽結束';
+  $('run').disabled = p === 'over' || p === 'done' || (p === 'live' && S.clk.rem <= 0);
+  $('undo').disabled = !S.hist.length || p === 'injury';
+  const can = R.open(S);
+  for (const b of $('pads').querySelectorAll('button')) b.disabled = !can;
+  for (const b of $('pads').querySelectorAll('b')) b.textContent = '+' + S.cfg.pts[b.dataset.i];
+  $('m1').disabled = $('p1').disabled = S.clk.run || !(p === 'live' || p === 'ready');
+  $('inj').disabled = $('fin').disabled = p !== 'live';
+  $('rst').disabled = !can; $('awd').disabled = p === 'done';
+  const v = $('verdict'); v.hidden = p !== 'over' && p !== 'done';
+  if (p === 'over') {
+    const d = R.decide(S);
+    html(v, `<h2>${d.w ? `第 ${S.round} 回合 ${SN[d.w]}勝` : '這回合平手'}</h2><p>${esc(d.why)}。需要更正時，先改分數再確認。</p>
+      <div class="two"><button class="B${d.w === 'r' ? ' dim' : ''}" data-win="b">${d.w === 'b' ? '確認' : '改判'}藍方勝</button><button class="R${d.w === 'b' ? ' dim' : ''}" data-win="r">${d.w === 'r' ? '確認' : '改判'}紅方勝</button></div>`.replace(/改判/g, d.w ? '改判' : '判'));
+  } else if (p === 'done') html(v, `<h2>${esc(S.names[S.win] || SN[S.win])} 獲勝</h2><p>${esc(S.how)}，已存入比賽紀錄。</p><button class="go" data-new>開始新比賽</button>`);
+  html($('log'), S.log.slice(-8).reverse().map(x => `<li><i>第 ${x.r} 回合 ${fmt(x.c)}</i><span class="t${x.s}">${SN[x.s]}</span><span>${esc(x.txt)}${x.by ? '（' + esc(x.by) + '）' : ''}</span></li>`).join(''));
+  const q = rival(), note = $('cnote');
+  if (q && !inCharge() && settled) {
+    note.hidden = false;
+    html(note, claim ? `<span>另一台裝置已接手場地 ${dev.court}，這台的計分不會顯示到大螢幕。</span><button data-n="take">改由這台主控</button>`
+      : `<span>場地 ${dev.court} 已經有一台主控台。</span><button data-n="adopt">接手那場比賽</button><button data-n="take">用這台的比賽取代</button>`);
+  } else note.hidden = true;
+}
+const int = x => Math.trunc(num(+x)), sideOk = q => ({ t: [0, 1, 2, 3, 4].map(i => int(q?.t?.[i])), w: int(q?.w), a: int(q?.a) });
+const cleaned = new WeakMap();
+/* 別台裝置傳來的內容一律先整理成固定型別 */
+function clean(m) {
+  if (cleaned.has(m)) return cleaned.get(m);
+  const c = m.cfg || {}, PH = ['ready', 'live', 'over', 'rest', 'injury', 'done'], sd = x => x === 'b' || x === 'r' ? x : null;
+  const o = {
+    id: String(m.id), names: { b: String(m.names?.b || ''), r: String(m.names?.r || ''), c: String(m.names?.c || '') },
+    cfg: { ...R.DEF, rounds: int(c.rounds) || 3, maxW: int(c.maxW), win: num(c.win) || 1.5, pts: [0, 1, 2, 3, 4].map(i => int(c.pts?.[i])), sEnd: !!c.sEnd, sTen: !!c.sTen, sRest: !!c.sRest },
+    phase: PH.includes(m.phase) ? m.phase : 'ready', round: int(m.round) || 1, b: sideOk(m.b), r: sideOk(m.r),
+    res: (Array.isArray(m.res) ? m.res : []).slice(0, 9).map(x => ({ b: int(x?.b), r: int(x?.r), w: sd(x?.w) })),
+    win: sd(m.win), how: String(m.how || ''), run: !!m.run, rem: num(m.rem)
+  };
+  cleaned.set(m, o); return o;
+}
+function findConsole() {
+  const p = others('console').filter(p => p.presence.s && num(p.presence.t) > 0).sort((a, b) => num(b.presence.t) - num(a.presence.t))[0];
+  const raw = p?.presence.s;
+  if (!raw || typeof raw !== 'object') { far = null; return; }
+  const m = clean(raw);
+  if (far?.m !== m) {
+    const end = Date.now() + num(m.rem);
+    /* 小於 0.25 秒的誤差不修正，避免數字跳動 */
+    if (!m.run || !anchor || !anchor.run || anchor.phase !== m.phase || anchor.id !== m.id || Math.abs(anchor.end - end) > 250)
+      anchor = { end, run: m.run, phase: m.phase, id: m.id, rem: num(m.rem) };
+  }
+  far = { m, peer: p.peer, q: p.presence.q };
+}
+const farRem = () => anchor.run ? Math.max(0, anchor.end - Date.now()) : anchor.rem;
+const waitText = () => (st === 'nohost' ? `找不到房間 ${dev.join}，請確認代碼，並讓主控台保持開啟` : st === 'offline' ? '沒有網路，連上後會自動重試' : st === 'full' ? '這個房間已滿' : st === 'lost' ? '連線中斷，正在重新連線' : `正在連線到房間 ${dev.join}`);
+function drawScreen() {
+  $('ssnd').textContent = dev.ssnd ? '聲音開' : '聲音關';
+  $('screen').classList.toggle('swap', dev.swap);
+  const w = $('swait'); w.hidden = !!far;
+  $('sfull').hidden = !document.fullscreenEnabled;
+  if (!far) {
+    w.firstElementChild.textContent = waitText();
+    return;
+  }
+  board($('sboard'), far.m); timeRow($('stime'), far.m, farRem());
+}
+function drawJudge() {
+  const mine = room?.peers().find(p => p.sameTab)?.peer, m = seatMap();
+  const lost = mine && m[dev.seat] && m[dev.seat].peer !== mine && num(m[dev.seat].presence.t) > joined;
+  html($('seats'), [1, 2, 3].map(i => `<button data-seat="${i}" aria-label="裁判 ${i}" aria-pressed="${i === dev.seat}">${i}</button>`).join(''));
+  $('jinfo').textContent = `房間 ${dev.join}，裁判 ${dev.seat}`;
+  const live = far && far.m.phase === 'live' && far.m.run, box = $('jmsg');
+  let t = '', c = '';
+  const off = netState !== 'on' || !up;
+  if (off) t = waitText();
+  else if (lost) { t = `裁判 ${dev.seat} 已由另一支手機使用，請換一個號碼`; c = 'no'; }
+  else if (!far) t = waitText();
+  else if (last && Date.now() - last.at < 3000) {
+    const a = (far.q?.[mine] || []).find(x => x[0] === last.n)?.[1], age = Date.now() - last.at, name = SN[last.s] + ' ' + R.TECH[last.i].n;
+    if (a === 'ok') { t = name + '　已計分'; c = 'ok'; }
+    else if (a === 'no') { t = '計時未進行，' + name + ' 沒有計分'; c = 'no'; }
+    else if (a === 'wait' && age > far.m.cfg.win * 1000 + 300) { t = name + ' 不成立，其他裁判沒有同時按'; c = 'no'; }
+    else { t = name + (a === 'wait' ? '　等其他裁判' : '　已送出'); c = 'wait'; }
+  } else t = `${phaseText(far.m)}　${fmt(farRem())}　藍 ${val(far.m, 'b')}：${val(far.m, 'r')} 紅`;
+  if (box.textContent !== t) box.textContent = t;
+  box.className = c;
+  $('jpads').className = 'pads' + (live && !off && !lost ? '' : ' off');
+  for (const b of $('jpads').querySelectorAll('button')) b.disabled = off || !far || !!lost;
+  for (const b of $('jpads').querySelectorAll('b')) b.textContent = '+' + (far ? num(far.m.cfg.pts[b.dataset.i]) : R.DEF.pts[b.dataset.i]);
+}
+function drawHome() { $('net').textContent = '在主控台按「連線」，用其他手機掃描 QR Code 就能加入。多台裝置連線需要網路，只用一台時不需要。'; }
+function draw() {
+  if (role === 'console') drawConsole();
+  else if (role === 'screen') drawScreen();
+  else if (role === 'judge') drawJudge();
+  else if (role === 'home') drawHome();
+}
+
+/* ---------- 切換畫面 ---------- */
+const VIEWS = ['home', 'console', 'screen', 'judge', 'records'];
+function enter(r) {
+  role = VIEWS.includes(r) ? r : 'home';
+  if ((role === 'screen' || role === 'judge') && !dev.join) { const want = role; role = 'home'; setTimeout(() => askCode(want)); }
+  const mode = role === 'console' ? 'host' : role === 'screen' || role === 'judge' ? 'join' : 'off';
+  if (mode !== 'off') settled = false;
+  far = null; st = '';
+  for (const v of VIEWS) $(v).hidden = v !== role;
+  cue = {}; last = null; taps = [];
+  if (role === 'console') { restore(); claimCourt(); }
+  if (role === 'judge') { joined = Date.now(); pickSeat(); }
+  if (role === 'records') openRecords();
+  if (room) findConsole();
+  NET.open(mode, mode === 'host' ? dev.room : mode === 'join' ? dev.join : '');
+  if (up) { settled = true; publish(); }
+  draw(); wake();
+}
+function claimCourt() {
+  acks = {}; seen = new Map(); claim = 0;
+  claim = Date.now();
+  if (room) readTaps();
+}
+function pickSeat() {
+  const m = seatMap(), mine = room?.peers().find(p => p.sameTab)?.peer;
+  const free = i => !m[i] || m[i].peer === mine;
+  if (!dev.seat || !free(dev.seat)) dev.seat = [1, 2, 3].find(free) || dev.seat || 1;
+  save('dev', dev);
+}
+let want = 'judge';
+function askCode(r) { want = r; $('code').value = dev.join || ''; $('dcode').showModal(); $('code').select(); }
+$('codex').onclick = () => $('dcode').close();
+$('fcode').addEventListener('submit', e => {
+  e.preventDefault();
+  const c = NET.cleanCode($('code').value);
+  if (c.length !== 5) return $('code').focus();
+  dev.join = c; save('dev', dev); $('dcode').close(); go(want);
+});
+function showQr() {
+  const base = location.href.split(/[?#]/)[0], web = /^https?:/.test(base);
+  $('qcode').textContent = dev.room;
+  for (const [id, r] of [['q1', 'judge'], ['q2', 'screen']]) {
+    if (!web) { $(id).textContent = ''; continue; }
+    const q = qrcode(0, 'M'); q.addData(base + '?r=' + dev.room + '#' + r); q.make();
+    $(id).innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+  }
+  $('qmsg').textContent = !web ? '這個檔案還沒放上網站，所以沒有 QR Code。其他裝置也開啟同一個檔案後，可用代碼連線。' : '大家連同一個 Wi-Fi 最穩定。主控台要保持開啟，螢幕不要關。';
+  if (!$('dqr').open) $('dqr').showModal();
+}
+$('cqr').onclick = showQr;
+$('qx').onclick = () => $('dqr').close();
+$('qnew').onclick = () => { dev.room = NET.newCode(); save('dev', dev); settled = false; NET.open('host', dev.room); claimCourt(); showQr(); draw(); };
+$('fqr').addEventListener('submit', e => e.preventDefault());
+const go = r => { if (r === 'home') history.replaceState(null, '', location.pathname); else location.hash = r; if (role !== r) enter(r); };
+addEventListener('hashchange', () => { const r = location.hash.slice(1) || 'home'; if (r !== role) enter(r); });
+let lock = null;
+async function wake() {
+  try {
+    if (role === 'home' || role === 'records') { await lock?.release(); lock = null; }
+    else if (!lock || lock.released) lock = await navigator.wakeLock.request('screen');
+  } catch {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+
+/* ---------- 對話框 ---------- */
+function ask(t, btns) {
+  $('askt').textContent = t; const box = $('askb'); box.textContent = '';
+  for (const [n, c, f] of [['取消', '', () => {}], ...btns]) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.className = c;
+    b.onclick = () => { $('dask').close(); f(); }; box.append(b);
+  }
+  $('dask').showModal();
+}
+const secs = a => a.map(s => [s, s < 60 ? s + ' 秒' : Math.floor(s / 60) + ' 分' + (s % 60 ? ' ' + s % 60 + ' 秒' : '')]);
+const FIELDS = [
+  ['dur', '每回合時間', secs([30, 45, 60, 75, 90, 105, 120, 150, 180])],
+  ['rounds', '回合數', [[1, '1 回合'], [3, '3 回合'], [5, '5 回合']]],
+  ['rest', '回合休息', secs([10, 15, 20, 30, 45, 60, 90, 120])],
+  ['gap', '分差提前結束', [[0, '不限'], [10, '差 10 分'], [12, '差 12 分'], [15, '差 15 分'], [20, '差 20 分']]],
+  ['maxW', '警告上限', [[0, '不限'], [3, '3 次'], [5, '5 次'], [10, '10 次']]],
+  ['agree', '幾位裁判同時按才計分', [[0, '自動（2 位以上時需 2 位）'], [1, '1 位'], [2, '2 位'], [3, '3 位']]],
+  ['win', '同時按的時間範圍', [[1, '1 秒內'], [1.5, '1.5 秒內'], [2, '2 秒內'], [3, '3 秒內']]]
+];
+const CHECKS = [['early', '先拿下過半回合就結束比賽'], ['sTen', '回合剩 10 秒提示音'], ['sEnd', '回合結束提示音'], ['sRest', '休息最後 5 秒提示音']];
+function openSet() {
+  const c = S.cfg;
+  $('fset').innerHTML = `<h2>選手設定與規則</h2>
+  <div class="g"><label class="tb">藍方選手<input id="nb" maxlength="12" autocomplete="off" value="${esc(S.names.b)}"></label><label class="tr">紅方選手<input id="nr" maxlength="12" autocomplete="off" value="${esc(S.names.r)}"></label>
+  <label>組別或備註<input id="nc" maxlength="16" autocomplete="off" value="${esc(S.names.c)}"></label></div>
+  <div class="g">${FIELDS.map(([k, n, o]) => `<label>${n}<select id="f_${k}">${o.map(([v, t]) => `<option value="${v}"${v === c[k] ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}</div>
+  <div class="g5">${R.TECH.map((t, i) => `<label>${t.n}<input id="pt${i}" type="number" inputmode="numeric" min="0" max="9" value="${c.pts[i]}"></label>`).join('')}</div>
+  <div class="seg"><button type="button" data-pts="1,2,3,2,3">轉身不加分</button><button type="button" data-pts="1,2,3,4,5">轉身中段 4、頭部 5</button></div>
+  <div>${CHECKS.map(([k, n]) => `<label class="ck"><input type="checkbox" id="f_${k}"${c[k] ? ' checked' : ''}>${n}</label>`).join('')}</div>
+  <div class="end"><button type="button" id="setx">取消</button><button class="go">儲存</button></div>`;
+  $('setx').onclick = () => $('dset').close();
+  for (const b of $('fset').querySelectorAll('[data-pts]')) b.onclick = () => b.dataset.pts.split(',').forEach((v, i) => { $('pt' + i).value = v; });
+  $('dset').showModal();
+}
+$('fset').addEventListener('submit', e => {
+  e.preventDefault();
+  const c = {};
+  for (const [k] of FIELDS) c[k] = +$('f_' + k).value;
+  for (const [k] of CHECKS) c[k] = $('f_' + k).checked;
+  c.pts = R.TECH.map((t, i) => { const v = parseInt($('pt' + i).value, 10); return v >= 0 && v <= 9 ? v : S.cfg.pts[i]; });
+  S.names = { b: $('nb').value.trim(), r: $('nr').value.trim(), c: $('nc').value.trim() };
+  R.setCfg(S, c, Date.now()); save('cfg', S.cfg);
+  if (S.phase === 'done') record();
+  $('dset').close(); commit();
+});
+$('fask').addEventListener('submit', e => e.preventDefault());
+
+/* ---------- 按鍵 ---------- */
+$('pads').innerHTML = ['b', 'r'].map(s => `<div class="col">${R.TECH.map((t, i) => `<button class="${s.toUpperCase()}" data-h="${s}${i}">${t.n}<b data-i="${i}"></b></button>`).join('')}
+  <button class="w" data-w="${s}">警告<span>對方 +1</span></button><div class="adj"><button data-a="${s}-1">修正 −1</button><button data-a="${s}1">修正 +1</button></div></div>`).join('');
+$('jpads').innerHTML = ['b', 'r'].map(s => `<div class="s${s}">${[4, 2, 3, 1, 0].map(i => `<button data-t="${s}${i}">${R.TECH[i].n}<b data-i="${i}"></b></button>`).join('')}</div>`).join('');
+$('pads').addEventListener('click', e => {
+  const d = e.target.closest('button')?.dataset; if (!d) return;
+  if (d.h) act(t => R.hit(S, d.h[0], +d.h[1], t));
+  if (d.w) act(t => R.warn(S, d.w, t));
+  if (d.a) act(t => R.adjust(S, d.a[0], +d.a.slice(1), t));
+});
+function tap(b) {
+  if (!b || b.disabled) return;
+  const s = b.dataset.t[0], i = +b.dataset.t[1];
+  taps = [...taps, [++tapN, s, i]].slice(-8);
+  last = { n: tapN, s, i, at: Date.now() };
+  b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 160);
+  publish(); drawJudge();
+}
+$('jpads').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) { e.preventDefault(); tap(b); } });
+$('jpads').addEventListener('click', e => { if (e.detail === 0) tap(e.target.closest('button')); });
+const toggleRun = () => act(t => S.phase === 'rest' ? R.nextRound(S, t) : S.phase === 'injury' ? R.injuryEnd(S, t) : S.clk.run ? R.pause(S, t) : R.start(S, t));
+$('run').onclick = toggleRun;
+$('undo').onclick = () => act(t => R.undo(S, t));
+$('m1').onclick = () => act(t => R.shift(S, -1000, t));
+$('p1').onclick = () => act(t => R.shift(S, 1000, t));
+$('inj').onclick = () => act(t => R.injury(S, t));
+$('fin').onclick = () => act(t => R.endRound(S, t));
+$('rst').onclick = () => ask('把本回合的分數、警告和時間歸零？', [['重設', 'go', () => act(t => R.resetRound(S, t))]]);
+$('awd').onclick = () => ask('因棄權或失格直接判勝，比賽立即結束。', [['藍方勝', 'B', () => act(t => R.award(S, 'b', t))], ['紅方勝', 'R', () => act(t => R.award(S, 'r', t))]]);
+const newMatch = () => { fresh(); commit(); openSet(); };
+$('new').onclick = () => S.phase === 'done' || (S.phase === 'ready' && S.round === 1) ? newMatch() : ask('放棄目前這場比賽，開始新的一場？這場不會存入紀錄。', [['開始新比賽', 'go', newMatch]]);
+$('verdict').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if ('new' in b.dataset) return newMatch();
+  const d = R.decide(S);
+  act(t => R.confirm(S, b.dataset.win, b.dataset.win === d.w ? d.why : '主審判定', t));
+});
+$('cnote').addEventListener('click', e => {
+  const k = e.target.closest('button')?.dataset.n, q = rival();
+  if (k === 'adopt' && q?.presence.s) { findConsole(); if (far) adopt({ ...far.m, rem: farRem() }); }
+  if (k === 'take') { claim = Date.now(); commit(); }
+});
+$('cset').onclick = openSet;
+$('csnd').onclick = () => { dev.csnd = !dev.csnd; save('dev', dev); draw(); setTimeout(() => dev.csnd && beep(880, .15), 80); };
+$('ssnd').onclick = () => { dev.ssnd = !dev.ssnd; save('dev', dev); draw(); setTimeout(() => dev.ssnd && beep(880, .15), 80); };
+$('sswap').onclick = () => { dev.swap = !dev.swap; save('dev', dev); draw(); };
+$('sfull').onclick = () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); };
+let hideT; $('screen').addEventListener('pointerdown', () => { $('tools').classList.add('on'); clearTimeout(hideT); hideT = setTimeout(() => $('tools').classList.remove('on'), 3000); });
+$('seats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { dev.seat = +b.dataset.seat; joined = Date.now(); save('dev', dev); publish(); draw(); } });
+$('courts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { dev.court = +b.dataset.court; save('dev', dev); draw(); publish(); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; const r = b.dataset.go; if (r === 'judge' || r === 'screen') askCode(r); else go(r); });
+addEventListener('keydown', e => {
+  if (role !== 'console' || document.querySelector('dialog[open]') || /INPUT|SELECT/.test(e.target.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && !$('run').disabled) toggleRun(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); act(t => R.undo(S, t)); }
+});
+addEventListener('keyup', e => { if (role === 'console' && e.code === 'Space' && e.target.tagName === 'BUTTON' && !document.querySelector('dialog[open]')) e.preventDefault(); });
+
+/* ---------- 時鐘 ---------- */
+let beat = 0;
+setInterval(() => {
+  const now = Date.now();
+  if (role === 'console' && S) {
+    if (R.tick(S, now)) commit();
+    cues({ phase: S.phase, run: S.clk.run, cfg: S.cfg }, R.rem(S, now), dev.csnd);
+    timeRow($('ctime'), model(now), R.rem(S, now));
+    if (S.clk.run && now - beat > 1000) { beat = now; publish(); }
+  } else if (role === 'screen' && far) {
+    cues(far.m, farRem(), dev.ssnd); timeRow($('stime'), far.m, farRem());
+  } else if (role === 'judge') drawJudge();
+}, 100);
+
+/* ---------- 連線 ---------- */
+room = NET;
+NET.onStatus(x => { st = x; draw(); });
+NET.onConnection(c => {
+  up = c; netState = c ? 'on' : 'wait'; last = null;
+  if (c) {
+    settled = true; taps = [];          /* 斷線期間的按鍵不補送 */
+    if (role === 'judge') pickSeat();
+    publish();
+  } else { settled = false; far = null; }
+  draw();
+});
+NET.onPeers(() => {
+  if (role === 'console') { if (S) { readTaps(); draw(); } }
+  else { findConsole(); draw(); }
+});
+$('rcsv').onclick = () => {
+  const q = v => { v = String(v ?? ''); return '"' + (/^[=+\-@]/.test(v) ? "'" : '') + v.replace(/"/g, '""') + '"'; };
+  const head = ['日期時間', '組別或備註', '藍方', '紅方', '勝方', '結果', '回合', '藍分', '紅分', ...['藍', '紅'].flatMap(c => [...R.TECH.map(t => c + t.n), c + '警告'])];
+  const rows = local().flatMap(m => (m.res.length ? m.res : [{}]).map((x, i) => [new Date(m.at).toLocaleString('zh-TW'), m.c, m.b || '藍方', m.r || '紅方', m.win === 'b' ? '藍' : '紅', m.how, i + 1, x.b, x.r, ...(x.tb || Array(5).fill('')), x.wb, ...(x.tr || Array(5).fill('')), x.wr]));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + [head, ...rows].map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' }));
+  a.download = '對打紀錄.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+enter(location.hash.slice(1) || 'home');
+}
+</script></body></html>
